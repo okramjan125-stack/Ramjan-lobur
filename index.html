@@ -5,138 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Ramjan Labor Contract</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#020617 0,#134e4a 300px,#f1f5f9 301px);color:#0f172a;padding-bottom:30px;min-height:100vh}
-header{padding:calc(22px + env(safe-area-inset-top)) 18px 20px;color:#fff;text-align:center}
-.photo-wrap{width:110px;height:110px;margin:0 auto 12px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#f59e0b,#fde68a,#b45309);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#020617 0,#134e4a 300px,#f1f5f9 301px);color:#0f172a;min-height:100vh;padding-bottom:30px}
+header{padding:calc(20px + env(safe-area-inset-top)) 18px 18px;color:#fff;text-align:center}
+.photo-wrap{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#f59e0b,#fde68a,#b45309);box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#1e293b}
-.name-3d{font-size:42px;font-weight:900;letter-spacing:3px;line-height:1;color:#fbbf24;text-shadow:0 1px 0 #b45309,0 2px 0 #92400e,0 3px 0 #78350f,0 4px 0 #451a03,0 6px 12px rgba(0,0,0,.7),0 0 24px rgba(245,158,11,.45)}
-.title-3d{font-size:19px;font-weight:800;letter-spacing:5px;margin-top:7px;color:#fff;text-shadow:0 1px 0 #0f766e,0 2px 0 #115e59,0 3px 0 #042f2e,0 5px 10px rgba(0,0,0,.7)}
-.sub{font-size:12px;opacity:.85;margin-top:10px}
-main{max-width:600px;margin:0 auto;padding:0 14px}
+.name-3d{font-size:38px;font-weight:900;letter-spacing:3px;line-height:1;color:#fbbf24;text-shadow:0 1px 0 #b45309,0 2px 0 #92400e,0 3px 0 #78350f,0 4px 0 #451a03,0 6px 12px rgba(0,0,0,.7)}
+.title-3d{font-size:16px;font-weight:800;letter-spacing:5px;margin-top:6px;color:#fff;text-shadow:0 1px 0 #0f766e,0 2px 0 #115e59,0 3px 0 #042f2e,0 5px 10px rgba(0,0,0,.7)}
+main{max-width:620px;margin:0 auto;padding:0 14px}
 .card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
-label{font-size:12px;color:#64748b;display:block;margin-bottom:5px;font-weight:600}
-input{width:100%;padding:13px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:17px;background:#f8fafc}
-button{border:1px solid #e2e8f0;background:#fff;padding:11px 14px;border-radius:12px;font-weight:700;cursor:pointer}
-button.primary{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0;width:100%;padding:14px;font-size:16px}
-button.active{background:#0f766e;color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hidden{display:none}.big{font-size:30px;font-weight:800;color:#0f766e}
-.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
-.line:last-child{border:0}.badge{padding:3px 9px;border-radius:999px;background:#ccfbf1;color:#0f766e;font-size:12px;font-weight:700}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;display:none;z-index:60;font-size:13px}
-.worker-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:5px solid #14b8a6;box-shadow:0 12px 28px rgba(0,0,0,.18);display:block;margin:0 auto 10px}
+label{font-size:12px;color:#64748b;display:block;margin-bottom:5px;font-weight:700}
+input{width:100%;padding:13px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:17px;background:#f8fafc;text-align:center}
+button{border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.gold{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;width:100%;margin-top:12px}
+.pick{width:100%;background:#f0fdfa;border:2px solid #99f6e4;color:#0f172a;display:flex;align-items:center;gap:12px;text-align:left;margin-top:10px}
+.pick img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #14b8a6}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #e2e8f0;font-size:15px}
+.row:first-child{border:0}.big{font-size:26px;font-weight:900;color:#0f766e}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:4px solid #f59e0b;display:block;margin:0 auto 8px}
+.center{text-align:center}.muted{color:#64748b;font-size:13px}.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
-  <div class="photo-wrap"><img id="ownerPhoto" alt="Ramjan"></div>
-  <div class="name-3d">RAMJAN</div>
-  <div class="title-3d">LABOR CONTRACT</div>
-  <div class="sub" id="syncStatus">Phone number diye login koro</div>
+<div class="photo-wrap"><img id="ownerPhoto" alt="Ramjan"></div>
+<div class="name-3d">RAMJAN</div>
+<div class="title-3d">LABOR CONTRACT</div>
 </header>
-<div class="toast" id="toast"></div>
 <main>
-<section id="loginBox">
-  <div class="card">
-    <label>Tomar Phone Number</label>
-    <input id="phoneInput" type="tel" placeholder="9876543210">
-    <button class="primary" id="loginBtn" style="margin-top:12px">Amar Hisab Dekho</button>
-  </div>
-</section>
-
-<section id="hisabBox" class="hidden">
-  <div class="card" style="text-align:center">
-    <img id="workerPhoto" class="worker-photo" alt="Labor Photo">
-    <div style="font-size:24px;font-weight:900" id="wName">—</div>
-    <div style="font-size:13px;color:#64748b" id="wPhone">—</div>
-    <div class="row" style="margin-top:14px;justify-content:center">
-      <button data-range="14" class="active">14 Days</button>
-      <button data-range="7">7 Days</button>
-      <button data-range="month">Month</button>
-      <button id="refreshBtn">🔄 Refresh</button>
-      <button id="logoutBtn">Logout</button>
-    </div>
-    <div style="font-size:12px;color:#64748b;margin-top:8px" id="windowLabel"></div>
-  </div>
-  <div class="card" style="text-align:center">
-    <label>Tumi Paba (Net Payable)</label>
-    <div class="big" id="netPay">₹0</div>
-    <div style="font-size:13px;color:#64748b" id="attSummary"></div>
-  </div>
-  <div class="card"><h3 style="margin-top:0">Hisab Details</h3><div id="details"></div></div>
-  <div class="card"><h3 style="margin-top:0">Daily Attendance</h3><div id="dailyList"></div></div>
-  <div class="card"><h3 style="margin-top:0">Baki / Khorchi / Advance</h3><div id="advList"></div></div>
-</section>
+<div class="card" id="searchCard">
+<label>Tomar Mobile Number Dao</label>
+<input id="phone" type="tel" inputmode="numeric" placeholder="9876543210" maxlength="10">
+<button class="gold" id="searchBtn">🔍 Amar Hisab Dekho</button>
+<div id="msg" class="center muted" style="margin-top:10px"></div>
+<div id="pickList"></div>
+</div>
+<div id="result"></div>
 </main>
 <script>
 const FIREBASE_URL='https://labor-payroll-default-rtdb.firebaseio.com';
-const PHONE_KEY='my_phone_id';
-let state=null,myWorker=null,payrollDays=14;
+let DATA=null;
 const $=id=>document.getElementById(id);
-const today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const norm=p=>String(p||'').replace(/\D/g,'').slice(-10);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){let e=$('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2800)}
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 async function loadData(){
-  $('syncStatus').textContent='Loading...';
-  try{let r=await fetch(FIREBASE_URL+'/payroll.json');state=await r.json();
-    if(!state||!state.workers){toast('Data pawa gelo na');return false}
-    if(state.ownerPhoto)$('ownerPhoto').src=state.ownerPhoto;
-    $('syncStatus').textContent='Live Update ✓ '+new Date().toLocaleTimeString();return true;
-  }catch{$('syncStatus').textContent='Load Failed';toast('Internet check koro');return false}
+  if(DATA)return DATA;
+  let r=await fetch(FIREBASE_URL+'/payroll.json');
+  DATA=await r.json();
+  if(DATA&&DATA.ownerPhoto)$('ownerPhoto').src=DATA.ownerPhoto;
+  return DATA;
 }
-function range(){let end=new Date(today()+'T00:00:00'),start=new Date(end);
-  payrollDays==='month'?start.setDate(1):start.setDate(end.getDate()-(payrollDays-1));
-  let f=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);return{start:f(start),end:f(end)}}
-function render(){
-  if(!myWorker||!state)return;let w=myWorker,{start,end}=range();
-  $('workerPhoto').src=w.photo||'';
-  $('wName').textContent=w.name;$('wPhone').textContent='ID: '+w.phone;$('windowLabel').textContent=start+' to '+end;
-  let p=0,h=0,a=0,ot=0,kh=0,daily=[];
-  Object.entries(state.attendance||{}).sort().forEach(([k,r])=>{let i=k.indexOf('_'),d=k.slice(0,i),id=k.slice(i+1);
-    if(id!==w.id||d<start||d>end)return;
+loadData().catch(()=>{});
+function calc(w){
+  let end=new Date();let start=new Date();start.setDate(end.getDate()-13);
+  let f=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  let s=f(start),e=f(end),p=0,h=0,a=0,ot=0,kh=0;
+  Object.entries(DATA.attendance||{}).forEach(([k,r])=>{
+    let i=k.indexOf('_'),d=k.slice(0,i),id=k.slice(i+1);
+    if(id!==w.id||d<s||d>e)return;
     if(r.status==='P')p++;if(r.status==='H')h++;if(r.status==='A')a++;
-    kh+=Number(r.khoraki||0);if(r.status!=='A')ot+=Number(r.ot||0);daily.push({d,...r})});
-  let adv=(state.advances||[]).filter(x=>x.workerId===w.id&&x.date>=start&&x.date<=end);
-  let baki=adv.filter(x=>x.type==='baki').reduce((s,x)=>s+ +x.amount,0);
-  let khorchi=adv.filter(x=>x.type==='khorchi').reduce((s,x)=>s+ +x.amount,0);
+    kh+=Number(r.khoraki||0);if(r.status!=='A')ot+=Number(r.ot||0);
+  });
+  let adv=(DATA.advances||[]).filter(x=>x.workerId===w.id&&x.date>=s&&x.date<=e);
+  let baki=adv.filter(x=>x.type==='baki').reduce((t,x)=>t+ +x.amount,0);
+  let khorchi=adv.filter(x=>x.type==='khorchi').reduce((t,x)=>t+ +x.amount,0);
   let base=p*w.wage+h*(w.wage/2),otPay=ot*w.otRate,gross=base+otPay;
-  let cut=Math.min(w.homeAdvance||0,Math.max(0,(state.customCuts||{})[w.id]||0));
-  let net=gross-kh-baki-khorchi-cut;
-  $('netPay').textContent='₹'+Math.round(net).toLocaleString('en-IN');
-  $('attSummary').textContent=`Present: ${p} • Half: ${h} • Absent: ${a} • OT: ${ot}h`;
-  $('details').innerHTML=`
-    <div class="line"><span>Wage (${p}P + ${h}H × ₹${w.wage})</span><b>₹${base}</b></div>
-    <div class="line"><span>OT (${ot}h × ₹${w.otRate})</span><b>₹${otPay}</b></div>
-    <div class="line"><span>Total Gross</span><b>₹${gross}</b></div>
-    <div class="line"><span>Khoraki Kata</span><b style="color:#dc2626">- ₹${kh}</b></div>
-    <div class="line"><span>Baki Kata</span><b style="color:#dc2626">- ₹${baki}</b></div>
-    <div class="line"><span>Friday Khorchi Kata</span><b style="color:#dc2626">- ₹${khorchi}</b></div>
-    <div class="line"><span>Home Advance Cut</span><b style="color:#dc2626">- ₹${cut}</b></div>
-    <div class="line"><span>Home Advance Baki Ache</span><b>₹${(+w.homeAdvance).toLocaleString('en-IN')}</b></div>
-    <div class="line"><span><b>Net Paba</b></span><b style="color:#0f766e">₹${Math.round(net)}</b></div>`;
-  $('dailyList').innerHTML=daily.reverse().map(r=>`<div class="line"><span>${r.d}</span><span class="badge">${r.status==='P'?'Present':r.status==='H'?'Half':'Absent'}</span><span>OT ${r.ot||0}h</span><span>Khoraki ₹${r.khoraki||0}</span></div>`).join('')||'<div style="color:#64748b;font-size:13px">Ei somoye attendance nai</div>';
-  $('advList').innerHTML=[...adv].reverse().map(x=>`<div class="line"><span>${x.date} ${esc(x.note||'')}</span><span class="badge">${x.type}</span><b>₹${x.amount}</b></div>`).join('')||'<div style="color:#64748b;font-size:13px">Baki / Khorchi nai</div>';
+  let cut=Math.min(w.homeAdvance||0,Math.max(0,(DATA.customCuts||{})[w.id]||0));
+  return{s,e,p,h,a,ot,kh,baki,khorchi,base,otPay,gross,cut,net:gross-kh-baki-khorchi-cut};
 }
-async function login(){
-  let phone=norm($('phoneInput').value);
-  if(phone.length!==10)return toast('Sothik 10 digit number dao');
-  if(!await loadData())return;
-  myWorker=state.workers.find(w=>norm(w.phone)===phone);
-  if(!myWorker)return toast('Ei number e hisab nai');
-  localStorage.setItem(PHONE_KEY,phone);
-  $('loginBox').classList.add('hidden');$('hisabBox').classList.remove('hidden');
-  render();toast('Welcome '+myWorker.name);
+function showWorker(w){
+  let it=calc(w);
+  $('result').innerHTML=`<div class="card center">
+  <img class="avatar" src="${w.photo||''}" alt="">
+  <div style="font-size:24px;font-weight:900">${esc(w.name)}</div>
+  <div class="muted">${it.s} to ${it.e} (14 Days)</div></div>
+  <div class="card">
+  <div class="row"><span>Present</span><b>${it.p} din</b></div>
+  <div class="row"><span>Half</span><b>${it.h} din</b></div>
+  <div class="row"><span>Absent</span><b>${it.a} din</b></div>
+  <div class="row"><span>Daily Wage</span><b>${money(w.wage)}</b></div>
+  <div class="row"><span>Base Taka</span><b>${money(it.base)}</b></div>
+  <div class="row"><span>OT ${it.ot} hour</span><b>${money(it.otPay)}</b></div>
+  <div class="row"><span>Khoraki Kata</span><b>- ${money(it.kh)}</b></div>
+  <div class="row"><span>Baki Kata</span><b>- ${money(it.baki)}</b></div>
+  <div class="row"><span>Khorchi Kata</span><b>- ${money(it.khorchi)}</b></div>
+  <div class="row"><span>Home Advance Kata</span><b>- ${money(it.cut)}</b></div>
+  <div class="row"><span>Home Advance Baki Ache</span><b>${money(w.homeAdvance||0)}</b></div>
+  <div class="row"><span><b>Pabe</b></span><span class="big">${money(it.net)}</span></div>
+  </div>`;
+  $('result').scrollIntoView({behavior:'smooth'});
 }
-$('loginBtn').onclick=login;
-$('logoutBtn').onclick=()=>{localStorage.removeItem(PHONE_KEY);myWorker=null;$('hisabBox').classList.add('hidden');$('loginBox').classList.remove('hidden')};
-$('refreshBtn').onclick=async()=>{if(await loadData()){myWorker=state.workers.find(w=>w.id===myWorker.id);render();toast('Update hoyeche ✓')}};
-document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{
-  payrollDays=b.dataset.range==='month'?'month':+b.dataset.range;
-  document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===b));render()});
-loadData();
-let savedPhone=localStorage.getItem(PHONE_KEY);
-if(savedPhone){$('phoneInput').value=savedPhone;login()}
+$('searchBtn').onclick=async()=>{
+  let phone=$('phone').value.replace(/\D/g,'').slice(-10);
+  $('pickList').innerHTML='';$('result').innerHTML='';
+  if(phone.length!==10){$('msg').textContent='❌ 10 digit mobile number dao';return}
+  $('msg').textContent='Loading...';
+  try{
+    await loadData();
+    let found=(DATA.workers||[]).filter(w=>String(w.phone||'').replace(/\D/g,'').slice(-10)===phone);
+    if(!found.length){$('msg').textContent='❌ Ei number e kono kaligar nai. Malik ke bolo.';return}
+    if(found.length===1){$('msg').textContent='✅ Peyechi';showWorker(found[0]);return}
+    $('msg').innerHTML='👇 Ei number e <b>'+found.length+' jon</b> ache. Tomar naam e click koro:';
+    found.forEach(w=>{
+      let b=document.createElement('button');
+      b.className='pick';
+      b.innerHTML=`<img src="${w.photo||''}" alt=""><span><b style="font-size:18px">${esc(w.name)}</b><br><span class="muted">Wage ${money(w.wage)} / din</span></span>`;
+      b.onclick=()=>showWorker(w);
+      $('pickList').appendChild(b);
+    });
+  }catch(e){$('msg').textContent='❌ Net problem, abar try koro'}
+};
 </script>
 </body>
 </html>
