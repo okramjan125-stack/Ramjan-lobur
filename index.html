@@ -27,6 +27,14 @@ button{border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer;w
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#ccfbf1;color:#0f766e;font-size:12px;font-weight:800}
 .hist{border-top:1px solid #e2e8f0;padding:11px 0}.hist:first-child{border:0}
 .err{color:#dc2626;font-weight:700;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal-head{text-align:center;font-size:11px;font-weight:800;color:#64748b;padding:4px 0}
+.cal-day{aspect-ratio:1;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;padding:2px}
+.cal-day small{font-size:11px;font-weight:900}
+.cal-day.P{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.cal-day.H{background:#fef3c7;border-color:#d97706;color:#78350f}
+.cal-day.A{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.cal-day.empty{border:0;background:transparent}
 </style>
 </head>
 <body>
@@ -65,17 +73,26 @@ button{border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer;w
 </div>
 
 <div class="card">
-<h3 style="margin-top:0">🧾 Payment History</h3>
+<div class="between">
+<button class="teal" style="width:auto;margin:0;padding:10px 13px" onclick="calMove(-1)">◀</button>
+<h3 style="margin:0" id="calTitle">📅 Calendar</h3>
+<button class="teal" style="width:auto;margin:0;padding:10px 13px" onclick="calMove(1)">▶</button>
+</div>
+<div id="calSummary" style="font-size:13px;color:#64748b;margin-top:8px;text-align:center"></div>
+<div class="cal-grid" id="calGrid"></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">🧾 Amar Payment History</h3>
 <div id="history"></div>
 </div>
 </div>
 </main>
 <script>
 const FIREBASE_URL='https://labor-payroll-default-rtdb.firebaseio.com';
-let data=null,myPhone=localStorage.getItem('ramjan_worker_phone')||'';
+let data=null,myPhone=localStorage.getItem('ramjan_worker_phone')||'',me=null,calDate=new Date();
 const $=id=>document.getElementById(id);
 const today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 
 async function load(){
@@ -89,12 +106,31 @@ if(myPhone){$('phone').value=myPhone;show()}
 }catch(e){$('status').textContent='Internet nai, abar try koro'}
 }
 
+function renderCal(){
+if(!me)return;
+let y=calDate.getFullYear(),m=calDate.getMonth();
+$('calTitle').textContent='📅 '+calDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+let first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),startDay=first.getDay();
+let p=0,h=0,a=0,html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="cal-head">${d}</div>`).join('');
+for(let i=0;i<startDay;i++)html+='<div class="cal-day empty"></div>';
+for(let day=1;day<=days;day++){
+let ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+let r=(data.attendance||{})[ds+'_'+me.id]||{},st=r.status||'';
+if(st==='P')p++;if(st==='H')h++;if(st==='A')a++;
+html+=`<div class="cal-day ${st}">${day}<small>${st||'·'}</small></div>`;
+}
+$('calGrid').innerHTML=html;
+$('calSummary').textContent=`Present ${p} • Half ${h} • Absent ${a}`;
+}
+window.calMove=n=>{calDate.setMonth(calDate.getMonth()+n);renderCal()};
+
 function show(){
 let phone=$('phone').value.replace(/\D/g,'').slice(-10);
 if(phone.length!==10){$('err').textContent='10 digit phone number dao';return}
 if(!data||!data.workers){$('err').textContent='Data asche na, Refresh koro';return}
 let w=data.workers.find(x=>String(x.phone||'').replace(/\D/g,'').slice(-10)===phone);
 if(!w){$('err').textContent='❌ Ei number e worker nai, Malik ke bolo';return}
+me=w;
 $('err').textContent='';myPhone=phone;localStorage.setItem('ramjan_worker_phone',phone);
 
 let end=new Date(today()+'T00:00:00'),start=new Date(end);start.setDate(end.getDate()-13);
@@ -129,7 +165,9 @@ $('details').innerHTML=
 <div class="line"><span>Home Advance kata</span><b>− ${money(cut)}</b></div>
 <div class="line"><span>Home Advance baki ache</span><b>${money(w.homeAdvance||0)}</b></div>`;
 
-let hist=(data.payments||[]).filter(x=>x.workerId===w.id).reverse();
+renderCal();
+
+let hist=(data.payments||[]).filter(x=>x.name===w.name).slice().reverse();
 $('history').innerHTML=hist.length?hist.map(x=>
 `<div class="hist between"><div><b>Payment peyechi ✓</b><div style="font-size:12px;color:#64748b">${x.date} • P:${x.p} H:${x.h} A:${x.a} • OT:${x.ot}h</div></div><b style="color:#16a34a">${money(x.amount)}</b></div>`
 ).join(''):'<div style="color:#64748b;font-size:13px">Ekhono payment history nai</div>';
@@ -138,7 +176,7 @@ $('history').innerHTML=hist.length?hist.map(x=>
 $('loginBtn').onclick=show;
 $('phone').onkeydown=e=>{if(e.key==='Enter')show()};
 $('refreshBtn').onclick=load;
-$('logoutBtn').onclick=()=>{localStorage.removeItem('ramjan_worker_phone');myPhone='';$('phone').value='';$('result').classList.add('hidden');$('loginCard').classList.remove('hidden')};
+$('logoutBtn').onclick=()=>{localStorage.removeItem('ramjan_worker_phone');myPhone='';me=null;$('phone').value='';$('result').classList.add('hidden');$('loginCard').classList.remove('hidden')};
 load();
 </script>
 </body>
