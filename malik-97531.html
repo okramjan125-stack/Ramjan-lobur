@@ -35,12 +35,24 @@ button.active-p{background:#16a34a;color:#fff}button.active-h{background:#d97706
 .kpi{font-size:24px;font-weight:800}.hidden{display:none}
 .tab-bar{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(15,23,42,.95);border-radius:20px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:30}
 .tab-btn{border:0;background:transparent;color:#94a3b8;padding:8px 2px;font-size:11px;border-radius:14px}.tab-btn.active{background:#fff;color:#0f766e}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;display:none;z-index:60;font-size:13px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;display:none;z-index:200;font-size:13px}
 .worker-row{border-top:1px solid var(--border);padding:12px 0}.worker-row:first-child{border:0}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#ccfbf1;color:#0f766e;font-size:12px;font-weight:700}
 .avatar{width:78px;height:78px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #f59e0b;flex:0 0 auto}
 .avatar-sm{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #14b8a6;flex:0 0 auto}
 .preview{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:4px solid #f59e0b;display:block;margin:0 auto 10px}
+.clickable{cursor:pointer}
+#calModal{position:fixed;inset:0;background:rgba(2,6,23,.75);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.cal-box{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal-head{text-align:center;font-size:11px;font-weight:800;color:#64748b;padding:4px 0}
+.cal-day{aspect-ratio:1;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;cursor:pointer;padding:2px}
+.cal-day small{font-size:11px;font-weight:900}
+.cal-day.P{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.cal-day.H{background:#fef3c7;border-color:#d97706;color:#78350f}
+.cal-day.A{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.cal-day.sel{outline:3px solid #0f766e}
+.cal-day.empty{border:0;background:transparent;cursor:default}
 </style>
 </head>
 <body>
@@ -74,8 +86,41 @@ document.getElementById('lockPass').onkeydown=function(e){if(e.key==='Enter')che
 <div class="sub" id="syncStatus">🔥 Firebase: Loading...</div>
 </header>
 <div class="toast" id="toast"></div>
+
+<div id="calModal">
+<div class="cal-box">
+<div class="between">
+<div class="row"><img class="avatar-sm" id="calPhoto" alt=""><div><b id="calName" style="font-size:19px"></b><div id="calSummary" style="font-size:12px;color:#64748b"></div></div></div>
+<button class="danger" onclick="closeCal()">✕ Bondho</button>
+</div>
+<div class="between" style="margin-top:16px">
+<button onclick="calMove(-1)">◀ Ager Mash</button>
+<b id="calTitle"></b>
+<button onclick="calMove(1)">Porer Mash ▶</button>
+</div>
+<div class="cal-grid" id="calGrid"></div>
+<div class="card" style="box-shadow:none;border:1.5px solid #e2e8f0;margin-top:14px">
+<b id="calSelLabel">Tarikh select koro</b>
+<div class="grid-3" style="margin-top:10px">
+<button class="active-p" onclick="calSet('P')">Present</button>
+<button class="active-h" onclick="calSet('H')">Half</button>
+<button class="active-a" onclick="calSet('A')">Absent</button>
+</div>
+<button class="danger" style="width:100%;margin-top:10px;padding:13px" onclick="calSet('')">🗑️ Muche Dao (Delete)</button>
+</div>
+</div>
+</div>
+
 <main>
-<section id="tab-attendance"><div class="card"><div class="grid-2"><div><label>Attendance Date</label><input type="date" id="attDate"></div><div><label>Day</label><div id="dayBadge" style="padding-top:10px;font-weight:800">—</div></div></div></div><div id="attendanceList"></div></section>
+<section id="tab-attendance">
+<div class="card">
+<label>🔍 Labor er Naam Search Koro</label>
+<input id="searchName" placeholder="Naam lekho... jemon Emran">
+<div class="grid-2" style="margin-top:12px"><div><label>Attendance Date</label><input type="date" id="attDate"></div><div><label>Day</label><div id="dayBadge" style="padding-top:10px;font-weight:800">—</div></div></div>
+<div style="font-size:12px;color:#64748b;margin-top:10px">👆 Labor er naam/photo te click korle calendar khulbe</div>
+</div>
+<div id="attendanceList"></div>
+</section>
 <section id="tab-workers" class="hidden">
 <div class="card"><h3>Add / Edit Worker</h3><input type="hidden" id="editWorkerId">
 <img id="workerPhotoPreview" class="preview" alt="Labor Photo">
@@ -111,6 +156,7 @@ document.getElementById('lockPass').onkeydown=function(e){if(e.key==='Enter')che
 <script>
 const FIREBASE_URL='https://labor-payroll-default-rtdb.firebaseio.com';
 const KEY='labor_payroll_admin_v1';let payrollDays=14,syncTimer=null,tempWorkerPhoto='';
+let calWorkerId=null,calDate=new Date(),calSel='';
 const def=()=>({workers:[],attendance:{},advances:[],customCuts:{},ownerPhoto:'',payments:[]});
 let state;try{state={...def(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{state=def()}
 if(!state.payments)state.payments=[];
@@ -132,16 +178,50 @@ function range(){let end=new Date(today()+'T00:00:00'),start=new Date(end);payro
 function payroll(){let{start,end}=range(),grand=0;let items=state.workers.map(w=>{let p=0,h=0,a=0,ot=0,kh=0;Object.entries(state.attendance||{}).forEach(([k,r])=>{let i=k.indexOf('_'),d=k.slice(0,i),id=k.slice(i+1);if(id!==w.id||d<start||d>end)return;if(r.status==='P')p++;if(r.status==='H')h++;if(r.status==='A')a++;kh+=Number(r.khoraki||0);if(r.status!=='A')ot+=Number(r.ot||0)});let adv=(state.advances||[]).filter(x=>x.workerId===w.id&&x.date>=start&&x.date<=end);let baki=adv.filter(x=>x.type==='baki').reduce((s,x)=>s+ +x.amount,0);let khorchi=adv.filter(x=>x.type==='khorchi').reduce((s,x)=>s+ +x.amount,0);let base=p*w.wage+h*(w.wage/2),otPay=ot*w.otRate,gross=base+otPay;let cut=Math.min(w.homeAdvance||0,Math.max(0,(state.customCuts||{})[w.id]||0));let net=gross-kh-baki-khorchi-cut;grand+=net;return{w,start,end,p,h,a,ot,base,otPay,gross,kh,baki,khorchi,cut,net}});return{start,end,items,grand}}
 function updateHeader(){$('grandTotalPill').textContent='₹'+Math.round(payroll().grand).toLocaleString('en-IN')}
 function slip(it){return `RAMJAN LABOR CONTRACT\n🧾 Payroll Slip (${it.start} to ${it.end})\nWorker: ${it.w.name}\nP=${it.p} H=${it.h} A=${it.a}\nBase: ₹${it.base}\nOT ${it.ot}h: ₹${it.otPay}\nKhoraki: -₹${it.kh}\nBaki: -₹${it.baki}\nKhorchi: -₹${it.khorchi}\nHome Adv Cut: -₹${it.cut}\n✅ Net Payable: ₹${Math.round(it.net)}`}
-function renderAtt(){let date=$('attDate').value||today();$('dayBadge').textContent=new Date(date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'});$('attendanceList').innerHTML=state.workers.map(w=>{let r=(state.attendance||{})[date+'_'+w.id]||{};return `<div class="card"><div class="between"><div class="row"><img class="avatar" src="${w.photo||''}" alt=""><div><b style="font-size:18px">${esc(w.name)}</b><div style="color:#64748b;font-size:12px">Khoraki ₹${w.khoraki} • Wage ₹${w.wage}</div></div></div><span class="badge">${r.status||'—'}</span></div><div class="grid-3" style="margin-top:12px"><button class="${r.status==='P'?'active-p':''}" onclick="mark('${w.id}','P')">Present</button><button class="${r.status==='H'?'active-h':''}" onclick="mark('${w.id}','H')">Half</button><button class="${r.status==='A'?'active-a':''}" onclick="mark('${w.id}','A')">Absent</button></div><div class="grid-2" style="margin-top:10px"><div><label>OT Hours</label><input type="number" step="0.5" value="${r.ot||0}" onchange="setField('${w.id}','ot',this.value)"></div><div><label>Khoraki ₹</label><input type="number" value="${r.khoraki??''}" placeholder="${w.khoraki}" onchange="setField('${w.id}','khoraki',this.value)"></div></div></div>`}).join('')}
+function renderAtt(){let date=$('attDate').value||today();$('dayBadge').textContent=new Date(date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'});
+let q=($('searchName').value||'').trim().toLowerCase();
+let list=state.workers.filter(w=>!q||w.name.toLowerCase().includes(q));
+$('attendanceList').innerHTML=list.length?list.map(w=>{let r=(state.attendance||{})[date+'_'+w.id]||{};return `<div class="card"><div class="between"><div class="row clickable" onclick="openCal('${w.id}')"><img class="avatar" src="${w.photo||''}" alt=""><div><b style="font-size:18px">${esc(w.name)} 📅</b><div style="color:#64748b;font-size:12px">Khoraki ₹${w.khoraki} • Wage ₹${w.wage}</div><div style="color:#0f766e;font-size:12px;font-weight:700">Calendar dekhte click koro</div></div></div><span class="badge">${r.status||'—'}</span></div><div class="grid-3" style="margin-top:12px"><button class="${r.status==='P'?'active-p':''}" onclick="mark('${w.id}','P')">Present</button><button class="${r.status==='H'?'active-h':''}" onclick="mark('${w.id}','H')">Half</button><button class="${r.status==='A'?'active-a':''}" onclick="mark('${w.id}','A')">Absent</button></div>${r.status?`<button class="danger" style="width:100%;margin-top:8px" onclick="delAtt('${w.id}')">🗑️ Muche Dao</button>`:''}<div class="grid-2" style="margin-top:10px"><div><label>OT Hours</label><input type="number" step="0.5" value="${r.ot||0}" onchange="setField('${w.id}','ot',this.value)"></div><div><label>Khoraki ₹</label><input type="number" value="${r.khoraki??''}" placeholder="${w.khoraki}" onchange="setField('${w.id}','khoraki',this.value)"></div></div></div>`}).join(''):'<div class="card">Ei naam e labor nai</div>'}
+$('searchName').oninput=renderAtt;
 window.mark=(id,st)=>{let date=$('attDate').value,w=state.workers.find(x=>x.id===id),k=date+'_'+id,prev=state.attendance[k]||{};state.attendance[k]={status:st,ot:st==='A'?0:(prev.ot||0),khoraki:(prev.khoraki!==undefined&&prev.khoraki!=='')?prev.khoraki:w.khoraki};save();renderAtt();toast(w.name+': '+st)};
+window.delAtt=id=>{let k=$('attDate').value+'_'+id;delete state.attendance[k];save();renderAtt();toast('Muche dilam ✓')};
 window.setField=(id,f,v)=>{let k=$('attDate').value+'_'+id;if(!state.attendance[k])return toast('Age Present/Half/Absent dao');state.attendance[k][f]=Math.max(0,+v||0);save()};
-function renderWorkers(){$('workersList').innerHTML=state.workers.map(w=>`<div class="worker-row between"><div class="row"><img class="avatar-sm" src="${w.photo||''}" alt=""><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#64748b">Phone ID: ${esc(w.phone||'Bosano nai')} • Wage ₹${w.wage}</div><div style="font-size:12px">Home Advance: <b>₹${(+w.homeAdvance).toLocaleString('en-IN')}</b></div></div></div><div class="row"><button onclick="editW('${w.id}')">Edit</button><button class="danger" onclick="delW('${w.id}')">Delete</button></div></div>`).join('')}
+
+window.openCal=id=>{calWorkerId=id;let d=$('attDate').value||today();calDate=new Date(d+'T00:00:00');calSel=d;$('calModal').style.display='flex';renderCal()};
+window.closeCal=()=>{$('calModal').style.display='none';renderAtt()};
+window.calMove=n=>{calDate.setMonth(calDate.getMonth()+n);renderCal()};
+window.calPick=d=>{calSel=d;renderCal()};
+window.calSet=st=>{if(!calSel)return toast('Age tarikh select koro');
+let w=state.workers.find(x=>x.id===calWorkerId),k=calSel+'_'+calWorkerId;
+if(!st){delete state.attendance[k];toast('Muche dilam ✓')}
+else{let prev=state.attendance[k]||{};state.attendance[k]={status:st,ot:st==='A'?0:(prev.ot||0),khoraki:(prev.khoraki!==undefined&&prev.khoraki!=='')?prev.khoraki:w.khoraki};toast(w.name+' '+calSel+': '+st)}
+save();renderCal()};
+function renderCal(){let w=state.workers.find(x=>x.id===calWorkerId);if(!w)return;
+$('calPhoto').src=w.photo||'';$('calName').textContent=w.name;
+let y=calDate.getFullYear(),m=calDate.getMonth();
+$('calTitle').textContent=calDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+let first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),startDay=first.getDay();
+let p=0,h=0,a=0,html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="cal-head">${d}</div>`).join('');
+for(let i=0;i<startDay;i++)html+='<div class="cal-day empty"></div>';
+for(let day=1;day<=days;day++){
+let ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+let r=(state.attendance||{})[ds+'_'+w.id]||{},st=r.status||'';
+if(st==='P')p++;if(st==='H')h++;if(st==='A')a++;
+html+=`<div class="cal-day ${st} ${ds===calSel?'sel':''}" onclick="calPick('${ds}')">${day}<small>${st||'·'}</small></div>`;
+}
+$('calGrid').innerHTML=html;
+$('calSummary').textContent=`Ei mash e Present ${p} • Half ${h} • Absent ${a}`;
+let selR=calSel?(state.attendance||{})[calSel+'_'+w.id]:null;
+$('calSelLabel').textContent=calSel?('Select: '+calSel+(selR?' ('+selR.status+')':' (kichu nai)')):'Tarikh select koro';
+}
+
+function renderWorkers(){$('workersList').innerHTML=state.workers.map(w=>`<div class="worker-row between"><div class="row clickable" onclick="openCal('${w.id}')"><img class="avatar-sm" src="${w.photo||''}" alt=""><div><b>${esc(w.name)} 📅</b><div style="font-size:12px;color:#64748b">Phone ID: ${esc(w.phone||'Bosano nai')} • Wage ₹${w.wage}</div><div style="font-size:12px">Home Advance: <b>₹${(+w.homeAdvance).toLocaleString('en-IN')}</b></div></div></div><div class="row"><button onclick="editW('${w.id}')">Edit</button><button class="danger" onclick="delW('${w.id}')">Delete</button></div></div>`).join('')}
 window.editW=id=>{let w=state.workers.find(x=>x.id===id);$('editWorkerId').value=w.id;$('wName').value=w.name;$('wPhone').value=w.phone;$('wWage').value=w.wage;$('wOtRate').value=w.otRate;$('wKhoraki').value=w.khoraki;$('wHomeAdv').value=w.homeAdvance;tempWorkerPhoto=w.photo||'';$('workerPhotoPreview').src=tempWorkerPhoto;$('cancelWorkerBtn').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};
 window.delW=id=>{if(confirm('Delete worker?')){state.workers=state.workers.filter(x=>x.id!==id);save();renderWorkers()}};
 function renderAdv(){$('advWorker').innerHTML=state.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');if(!$('advDate').value)$('advDate').value=today();$('advancesList').innerHTML=[...(state.advances||[])].reverse().map(a=>{let w=state.workers.find(x=>x.id===a.workerId);return `<div class="worker-row between"><div><b>${esc(w?.name||'Worker')}</b> <span class="badge">${a.type}</span><div style="font-size:12px;color:#64748b">${a.date} ${esc(a.note||'')}</div></div><div class="row"><b>₹${a.amount}</b><button class="danger" onclick="delA('${a.id}')">×</button></div></div>`}).join('')||'No entries'}
 window.delA=id=>{let a=state.advances.find(x=>x.id===id);if(a?.type==='home'){let w=state.workers.find(x=>x.id===a.workerId);if(w)w.homeAdvance=Math.max(0,w.homeAdvance-a.amount)}state.advances=state.advances.filter(x=>x.id!==id);save();renderAdv()};
 function renderPay(){let{start,end,items,grand}=payroll();$('payrollGrandTotal').textContent='₹'+Math.round(grand).toLocaleString('en-IN');$('payrollWindowLabel').textContent=start+' to '+end;
-$('payrollCards').innerHTML=items.map(it=>{let ph=String(it.w.phone||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;return `<div class="card"><div class="between"><div class="row"><img class="avatar-sm" src="${it.w.photo||''}" alt=""><b>${esc(it.w.name)}</b></div><b style="font-size:20px">₹${Math.round(it.net).toLocaleString('en-IN')}</b></div><div style="font-size:13px;color:#475569;margin:8px 0">P:${it.p} H:${it.h} A:${it.a} • OT:${it.ot}h<br>Gross ₹${it.gross} − Khoraki ₹${it.kh} − Baki ₹${it.baki} − Khorchi ₹${it.khorchi}</div><div class="grid-2"><div><label>Home Adv Cut</label><input type="number" value="${it.cut}" onchange="setCut('${it.w.id}',this.value)"></div><div><label>Settle</label><button style="width:100%" onclick="settle('${it.w.id}',${it.cut})">Apply</button></div></div><div class="row" style="margin-top:12px">${ph?`<a target="_blank" href="https://wa.me/${ph}?text=${encodeURIComponent(slip(it))}" style="background:#16a34a;color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700">WhatsApp Slip</a>`:''}<button onclick="copySlip('${it.w.id}')">Copy Slip</button></div><button class="pay" onclick="payDone('${it.w.id}')">✅ Payment Diye Dilam</button></div>`}).join('');
+$('payrollCards').innerHTML=items.map(it=>{let ph=String(it.w.phone||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;return `<div class="card"><div class="between"><div class="row clickable" onclick="openCal('${it.w.id}')"><img class="avatar-sm" src="${it.w.photo||''}" alt=""><b>${esc(it.w.name)} 📅</b></div><b style="font-size:20px">₹${Math.round(it.net).toLocaleString('en-IN')}</b></div><div style="font-size:13px;color:#475569;margin:8px 0">P:${it.p} H:${it.h} A:${it.a} • OT:${it.ot}h<br>Gross ₹${it.gross} − Khoraki ₹${it.kh} − Baki ₹${it.baki} − Khorchi ₹${it.khorchi}</div><div class="grid-2"><div><label>Home Adv Cut</label><input type="number" value="${it.cut}" onchange="setCut('${it.w.id}',this.value)"></div><div><label>Settle</label><button style="width:100%" onclick="settle('${it.w.id}',${it.cut})">Apply</button></div></div><div class="row" style="margin-top:12px">${ph?`<a target="_blank" href="https://wa.me/${ph}?text=${encodeURIComponent(slip(it))}" style="background:#16a34a;color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700">WhatsApp Slip</a>`:''}<button onclick="copySlip('${it.w.id}')">Copy Slip</button></div><button class="pay" onclick="payDone('${it.w.id}')">✅ Payment Diye Dilam</button></div>`}).join('');
 $('paymentHistory').innerHTML=[...(state.payments||[])].reverse().map(p=>`<div class="worker-row between"><div><b>${esc(p.name)}</b><div style="font-size:12px;color:#64748b">${p.date} • ${p.start} to ${p.end}<br>P:${p.p} H:${p.h} A:${p.a} • OT:${p.ot}h</div></div><b style="color:#16a34a">₹${Math.round(p.amount).toLocaleString('en-IN')}</b></div>`).join('')||'<div style="color:#64748b;font-size:13px">Ekhono payment history nai</div>'}
 window.payDone=id=>{let it=payroll().items.find(x=>x.w.id===id);if(!it)return;
 if(!confirm(it.w.name+' ke ₹'+Math.round(it.net)+' payment diye dile?\nHisab 0 hoye jabe, history thakbe.'))return;
