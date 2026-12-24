@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Ramjan Labor Contract - Admin</title>
+<style>
+:root{--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#020617 0,#134e4a 300px,#f1f5f9 301px);color:var(--text);padding-bottom:90px;min-height:100vh}
+#lockScreen{position:fixed;inset:0;background:linear-gradient(180deg,#020617,#134e4a);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-box{background:#fff;border-radius:22px;padding:28px 22px;width:100%;max-width:360px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lock-box h2{margin:8px 0 4px;color:#0f766e}.lock-box p{color:#64748b;font-size:13px;margin:0 0 18px}
+.lock-box input{width:100%;padding:14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:16px;text-align:center;background:#f8fafc}
+.lock-box button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-weight:800;font-size:16px}
+#lockError{color:#dc2626;font-size:13px;min-height:18px;margin-top:10px;font-weight:700}
+header{padding:calc(20px + env(safe-area-inset-top)) 18px 18px;color:#fff;text-align:center;position:relative}
+.photo-wrap{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#f59e0b,#fde68a,#b45309);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#1e293b}
+.name-3d{font-size:38px;font-weight:900;letter-spacing:3px;line-height:1;color:#fbbf24;text-shadow:0 1px 0 #b45309,0 2px 0 #92400e,0 3px 0 #78350f,0 4px 0 #451a03,0 6px 12px rgba(0,0,0,.7)}
+.title-3d{font-size:16px;font-weight:800;letter-spacing:5px;margin-top:6px;color:#fff;text-shadow:0 1px 0 #0f766e,0 2px 0 #115e59,0 3px 0 #042f2e,0 5px 10px rgba(0,0,0,.7)}
+.sub{font-size:12px;opacity:.85;margin-top:8px}
+.pill{position:absolute;top:calc(16px + env(safe-area-inset-top));right:14px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px}
+main{max-width:780px;margin:0 auto;padding:0 14px 24px}
+.card{background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px;font-weight:600}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:12px;font-size:15px;background:#f8fafc}
+button{border:1px solid var(--border);background:#fff;padding:10px 13px;border-radius:12px;font-weight:700;cursor:pointer}
+button.primary{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border:0}
+button.gold{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0;width:100%;padding:14px;font-size:15px}
+button.danger{background:#fee2e2;color:#b91c1c}
+button.active-p{background:#16a34a;color:#fff}button.active-h{background:#d97706;color:#fff}button.active-a{background:#dc2626;color:#fff}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi{font-size:24px;font-weight:800}.hidden{display:none}
+.tab-bar{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(15,23,42,.95);border-radius:20px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:30}
+.tab-btn{border:0;background:transparent;color:#94a3b8;padding:8px 2px;font-size:11px;border-radius:14px}.tab-btn.active{background:#fff;color:#0f766e}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;display:none;z-index:60;font-size:13px}
+.worker-row{border-top:1px solid var(--border);padding:12px 0}.worker-row:first-child{border:0}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#ccfbf1;color:#0f766e;font-size:12px;font-weight:700}
+.avatar{width:78px;height:78px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #f59e0b;flex:0 0 auto}
+.avatar-sm{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #14b8a6;flex:0 0 auto}
+.preview{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:4px solid #f59e0b;display:block;margin:0 auto 10px}
+</style>
+</head>
+<body>
+<div id="lockScreen"><div class="lock-box">
+<div style="font-size:52px">🔒</div>
+<h2>RAMJAN ADMIN</h2><p>Password dao, tarpor Admin khulbe</p>
+<input type="password" id="lockPass" placeholder="Password">
+<button id="unlockBtn">Unlock Koro</button>
+<div id="lockError"></div>
+</div></div>
+<script>
+(function(){
+var ok=function(){document.getElementById('lockScreen').style.display='none'};
+if(sessionStorage.getItem('ramjan_admin_ok')==='1')ok();
+var check=function(){
+if(document.getElementById('lockPass').value===atob('UmFtamFuQDc4Ng==')){
+sessionStorage.setItem('ramjan_admin_ok','1');ok();
+}else{
+document.getElementById('lockError').textContent='❌ Vul password, abar dao';
+document.getElementById('lockPass').value='';
+}};
+document.getElementById('unlockBtn').onclick=check;
+document.getElementById('lockPass').onkeydown=function(e){if(e.key==='Enter')check()};
+})();
+</script>
+<header>
+<span class="pill" id="grandTotalPill">₹0</span>
+<div class="photo-wrap"><img id="ownerPhoto" alt="Ramjan"></div>
+<div class="name-3d">RAMJAN</div>
+<div class="title-3d">LABOR CONTRACT</div>
+<div class="sub" id="syncStatus">🔥 Firebase: Loading...</div>
+</header>
+<div class="toast" id="toast"></div>
+<main>
+<section id="tab-attendance"><div class="card"><div class="grid-2"><div><label>Attendance Date</label><input type="date" id="attDate"></div><div><label>Day</label><div id="dayBadge" style="padding-top:10px;font-weight:800">—</div></div></div></div><div id="attendanceList"></div></section>
+<section id="tab-workers" class="hidden">
+<div class="card"><h3>Add / Edit Worker</h3><input type="hidden" id="editWorkerId">
+<img id="workerPhotoPreview" class="preview" alt="Labor Photo">
+<button class="gold" id="workerPhotoBtn" type="button">📸 Labor er Photo Dao</button>
+<input type="file" id="workerPhotoInput" accept="image/*" class="hidden">
+<div class="grid-2" style="margin-top:14px">
+<div><label>Name</label><input id="wName"></div><div><label>Phone Number (Worker ID)</label><input id="wPhone" type="tel" placeholder="9876543210"></div>
+<div><label>Daily Wage ₹</label><input id="wWage" type="number" value="700"></div><div><label>OT / Hour ₹</label><input id="wOtRate" type="number" value="90"></div>
+<div><label>Khoraki / Day ₹</label><input id="wKhoraki" type="number" value="85"></div><div><label>Home Advance ₹</label><input id="wHomeAdv" type="number" value="0"></div></div>
+<div class="row" style="margin-top:12px"><button class="primary" id="saveWorkerBtn">Save Worker</button><button id="cancelWorkerBtn" class="hidden">Cancel</button></div></div>
+<div class="card" id="workersList"></div></section>
+<section id="tab-advances" class="hidden"><div class="card"><h3>Advance / Baki / Khorchi</h3><div class="grid-2">
+<div><label>Worker</label><select id="advWorker"></select></div><div><label>Type</label><select id="advType"><option value="home">Home Advance</option><option value="khorchi">Friday Khorchi</option><option value="baki">Baki</option></select></div>
+<div><label>Amount ₹</label><input id="advAmount" type="number"></div><div><label>Date</label><input id="advDate" type="date"></div></div>
+<div style="margin-top:10px"><label>Note</label><input id="advNote"></div><button class="primary" id="addAdvBtn" style="margin-top:12px">Add Entry</button></div><div class="card" id="advancesList"></div></section>
+<section id="tab-payroll" class="hidden"><div class="card"><div class="between"><div><label>Payroll Window</label><div class="row"><button class="primary" data-range="14">14 Days</button><button data-range="7">7 Days</button><button data-range="month">Month</button></div></div><div style="text-align:right"><label>Grand Payable</label><div class="kpi" id="payrollGrandTotal">₹0</div></div></div><div id="payrollWindowLabel" style="color:#64748b;font-size:12px;margin-top:8px"></div></div><div id="payrollCards"></div></section>
+<section id="tab-settings" class="hidden">
+<div class="card"><h3>📸 Amar Photo</h3><p style="font-size:13px;color:#64748b">Photo upload korle Worker der screen e dekhabe.</p>
+<button class="gold" id="photoBtn">📸 Amar Photo Upload Koro</button><input type="file" id="photoInput" accept="image/*" class="hidden"></div>
+<div class="card"><h3>🔥 Firebase</h3><div id="syncMsg" style="font-size:13px;color:#64748b">Connected</div>
+<div class="row" style="margin-top:10px"><button class="primary" id="saveSyncBtn">Sync Now</button><button id="loadSyncBtn">Load from Firebase</button></div></div>
+<div class="card"><button class="primary" id="exportJsonBtn">Download Backup</button></div>
+<div class="card"><button class="danger" id="resetAllBtn">Reset All Data</button></div></section>
+</main>
+<nav class="tab-bar">
+<button class="tab-btn active" data-tab="attendance">📅<br>Attend</button>
+<button class="tab-btn" data-tab="workers">👷<br>Workers</button>
+<button class="tab-btn" data-tab="advances">💸<br>Advance</button>
+<button class="tab-btn" data-tab="payroll">🧾<br>Payroll</button>
+<button class="tab-btn" data-tab="settings">⚙️<br>Setting</button>
+</nav>
+<script>
+const FIREBASE_URL='https://labor-payroll-default-rtdb.firebaseio.com';
+const KEY='labor_payroll_admin_v1';let payrollDays=14,syncTimer=null,tempWorkerPhoto='';
+const def=()=>({workers:[],attendance:{},advances:[],customCuts:{},ownerPhoto:''});
+let state;try{state={...def(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{state=def()}
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){let e=$('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function setSync(t){$('syncStatus').textContent=t;if($('syncMsg'))$('syncMsg').textContent=t}
+function showPhoto(){if(state.ownerPhoto)$('ownerPhoto').src=state.ownerPhoto}
+async function syncToFirebase(){setSync('🔥 Syncing...');try{let r=await fetch(FIREBASE_URL+'/payroll.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});if(!r.ok)throw 0;setSync('🔥 Synced ✓ '+new Date().toLocaleTimeString())}catch{setSync('🔥 Sync Failed')}}
+async function loadFromFirebase(){setSync('🔥 Loading...');try{let r=await fetch(FIREBASE_URL+'/payroll.json');let data=await r.json();if(data&&data.workers){state={...def(),...data};localStorage.setItem(KEY,JSON.stringify(state));showPhoto();updateHeader();renderAtt();toast('Data asche ✓')}setSync('🔥 Connected ✓')}catch{setSync('🔥 Load Failed')}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));showPhoto();updateHeader();clearTimeout(syncTimer);syncTimer=setTimeout(syncToFirebase,800)}
+function compressPhoto(file,cb){let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let size=300,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;let ctx=canvas.getContext('2d'),s=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-s)/2,0,s,s,0,0,size,size);cb(canvas.toDataURL('image/jpeg',0.75));URL.revokeObjectURL(url)};img.src=url}
+$('photoBtn').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=e=>{if(e.target.files[0])compressPhoto(e.target.files[0],d=>{state.ownerPhoto=d;save();toast('Amar photo upload hoyeche ✓')})};
+$('workerPhotoBtn').onclick=()=>$('workerPhotoInput').click();
+$('workerPhotoInput').onchange=e=>{if(e.target.files[0])compressPhoto(e.target.files[0],d=>{tempWorkerPhoto=d;$('workerPhotoPreview').src=d;toast('Labor photo ready, ekhon Save Worker chapba')})};
+function range(){let end=new Date(today()+'T00:00:00'),start=new Date(end);payrollDays==='month'?start.setDate(1):start.setDate(end.getDate()-(payrollDays-1));let f=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);return{start:f(start),end:f(end)}}
+function payroll(){let{start,end}=range(),grand=0;let items=state.workers.map(w=>{let p=0,h=0,a=0,ot=0,kh=0;Object.entries(state.attendance||{}).forEach(([k,r])=>{let i=k.indexOf('_'),d=k.slice(0,i),id=k.slice(i+1);if(id!==w.id||d<start||d>end)return;if(r.status==='P')p++;if(r.status==='H')h++;if(r.status==='A')a++;kh+=Number(r.khoraki||0);if(r.status!=='A')ot+=Number(r.ot||0)});let adv=(state.advances||[]).filter(x=>x.workerId===w.id&&x.date>=start&&x.date<=end);let baki=adv.filter(x=>x.type==='baki').reduce((s,x)=>s+ +x.amount,0);let khorchi=adv.filter(x=>x.type==='khorchi').reduce((s,x)=>s+ +x.amount,0);let base=p*w.wage+h*(w.wage/2),otPay=ot*w.otRate,gross=base+otPay;let cut=Math.min(w.homeAdvance||0,Math.max(0,(state.customCuts||{})[w.id]||0));let net=gross-kh-baki-khorchi-cut;grand+=net;return{w,start,end,p,h,a,ot,base,otPay,gross,kh,baki,khorchi,cut,net}});return{start,end,items,grand}}
+function updateHeader(){$('grandTotalPill').textContent='₹'+Math.round(payroll().grand).toLocaleString('en-IN')}
+function slip(it){return `RAMJAN LABOR CONTRACT\n🧾 Payroll Slip (${it.start} to ${it.end})\nWorker: ${it.w.name}\nP=${it.p} H=${it.h} A=${it.a}\nBase: ₹${it.base}\nOT ${it.ot}h: ₹${it.otPay}\nKhoraki: -₹${it.kh}\nBaki: -₹${it.baki}\nKhorchi: -₹${it.khorchi}\nHome Adv Cut: -₹${it.cut}\n✅ Net Payable: ₹${Math.round(it.net)}`}
+function renderAtt(){let date=$('attDate').value||today();$('dayBadge').textContent=new Date(date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'});$('attendanceList').innerHTML=state.workers.map(w=>{let r=(state.attendance||{})[date+'_'+w.id]||{};return `<div class="card"><div class="between"><div class="row"><img class="avatar" src="${w.photo||''}" alt=""><div><b style="font-size:18px">${esc(w.name)}</b><div style="color:#64748b;font-size:12px">Khoraki ₹${w.khoraki} • Wage ₹${w.wage}</div></div></div><span class="badge">${r.status||'—'}</span></div><div class="grid-3" style="margin-top:12px"><button class="${r.status==='P'?'active-p':''}" onclick="mark('${w.id}','P')">Present</button><button class="${r.status==='H'?'active-h':''}" onclick="mark('${w.id}','H')">Half</button><button class="${r.status==='A'?'active-a':''}" onclick="mark('${w.id}','A')">Absent</button></div><div class="grid-2" style="margin-top:10px"><div><label>OT Hours</label><input type="number" step="0.5" value="${r.ot||0}" onchange="setField('${w.id}','ot',this.value)"></div><div><label>Khoraki ₹</label><input type="number" value="${r.khoraki??''}" placeholder="${w.khoraki}" onchange="setField('${w.id}','khoraki',this.value)"></div></div></div>`}).join('')}
+window.mark=(id,st)=>{let date=$('attDate').value,w=state.workers.find(x=>x.id===id),k=date+'_'+id,prev=state.attendance[k]||{};state.attendance[k]={status:st,ot:st==='A'?0:(prev.ot||0),khoraki:(prev.khoraki!==undefined&&prev.khoraki!=='')?prev.khoraki:w.khoraki};save();renderAtt();toast(w.name+': '+st)};
+window.setField=(id,f,v)=>{let k=$('attDate').value+'_'+id;if(!state.attendance[k])return toast('Age Present/Half/Absent dao');state.attendance[k][f]=Math.max(0,+v||0);save()};
+function renderWorkers(){$('workersList').innerHTML=state.workers.map(w=>`<div class="worker-row between"><div class="row"><img class="avatar-sm" src="${w.photo||''}" alt=""><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#64748b">Phone ID: ${esc(w.phone||'Bosano nai')} • Wage ₹${w.wage}</div><div style="font-size:12px">Home Advance: <b>₹${(+w.homeAdvance).toLocaleString('en-IN')}</b></div></div></div><div class="row"><button onclick="editW('${w.id}')">Edit</button><button class="danger" onclick="delW('${w.id}')">Delete</button></div></div>`).join('')}
+window.editW=id=>{let w=state.workers.find(x=>x.id===id);$('editWorkerId').value=w.id;$('wName').value=w.name;$('wPhone').value=w.phone;$('wWage').value=w.wage;$('wOtRate').value=w.otRate;$('wKhoraki').value=w.khoraki;$('wHomeAdv').value=w.homeAdvance;tempWorkerPhoto=w.photo||'';$('workerPhotoPreview').src=tempWorkerPhoto;$('cancelWorkerBtn').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};
+window.delW=id=>{if(confirm('Delete worker?')){state.workers=state.workers.filter(x=>x.id!==id);save();renderWorkers()}};
+function renderAdv(){$('advWorker').innerHTML=state.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');if(!$('advDate').value)$('advDate').value=today();$('advancesList').innerHTML=[...(state.advances||[])].reverse().map(a=>{let w=state.workers.find(x=>x.id===a.workerId);return `<div class="worker-row between"><div><b>${esc(w?.name||'Worker')}</b> <span class="badge">${a.type}</span><div style="font-size:12px;color:#64748b">${a.date} ${esc(a.note||'')}</div></div><div class="row"><b>₹${a.amount}</b><button class="danger" onclick="delA('${a.id}')">×</button></div></div>`}).join('')||'No entries'}
+window.delA=id=>{let a=state.advances.find(x=>x.id===id);if(a?.type==='home'){let w=state.workers.find(x=>x.id===a.workerId);if(w)w.homeAdvance=Math.max(0,w.homeAdvance-a.amount)}state.advances=state.advances.filter(x=>x.id!==id);save();renderAdv()};
+function renderPay(){let{start,end,items,grand}=payroll();$('payrollGrandTotal').textContent='₹'+Math.round(grand).toLocaleString('en-IN');$('payrollWindowLabel').textContent=start+' to '+end;$('payrollCards').innerHTML=items.map(it=>{let ph=String(it.w.phone||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;return `<div class="card"><div class="between"><div class="row"><img class="avatar-sm" src="${it.w.photo||''}" alt=""><b>${esc(it.w.name)}</b></div><b style="font-size:20px">₹${Math.round(it.net).toLocaleString('en-IN')}</b></div><div style="font-size:13px;color:#475569;margin:8px 0">P:${it.p} H:${it.h} A:${it.a} • OT:${it.ot}h<br>Gross ₹${it.gross} − Khoraki ₹${it.kh} − Baki ₹${it.baki} − Khorchi ₹${it.khorchi}</div><div class="grid-2"><div><label>Home Adv Cut</label><input type="number" value="${it.cut}" onchange="setCut('${it.w.id}',this.value)"></div><div><label>Settle</label><button style="width:100%" onclick="settle('${it.w.id}',${it.cut})">Apply</button></div></div><div class="row" style="margin-top:12px">${ph?`<a target="_blank" href="https://wa.me/${ph}?text=${encodeURIComponent(slip(it))}" style="background:#16a34a;color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700">WhatsApp Slip</a>`:''}<button onclick="copySlip('${it.w.id}')">Copy Slip</button></div></div>`}).join('')}
+window.setCut=(id,v)=>{let w=state.workers.find(x=>x.id===id);state.customCuts[id]=Math.min(w.homeAdvance,Math.max(0,+v||0));save();renderPay()};
+window.settle=(id,amt)=>{if(!amt)return toast('Cut amount dao');let w=state.workers.find(x=>x.id===id);w.homeAdvance-=amt;state.customCuts[id]=0;save();renderPay()};
+window.copySlip=async id=>{let it=payroll().items.find(x=>x.w.id===id);await navigator.clipboard.writeText(slip(it));toast('Slip copied')};
+function switchTab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$('tab-'+t).classList.remove('hidden');document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));({attendance:renderAtt,workers:renderWorkers,advances:renderAdv,payroll:renderPay}[t]||(()=>{}))()}
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('attDate').value=today();$('attDate').onchange=renderAtt;
+$('saveSyncBtn').onclick=syncToFirebase;$('loadSyncBtn').onclick=loadFromFirebase;
+$('saveWorkerBtn').onclick=()=>{let id=$('editWorkerId').value,name=$('wName').value.trim(),phone=$('wPhone').value.replace(/\D/g,'').slice(-10);if(!name)return toast('Name dao');if(phone.length!==10)return toast('10 digit phone dao');let old=state.workers.find(w=>w.id===id);let p={id:id||'w_'+Date.now(),name,phone,wage:+$('wWage').value||0,otRate:+$('wOtRate').value||0,khoraki:+$('wKhoraki').value||0,homeAdvance:+$('wHomeAdv').value||0,photo:tempWorkerPhoto||old?.photo||''};state.workers=id?state.workers.map(w=>w.id===id?p:w):[...state.workers,p];save();$('editWorkerId').value='';$('wName').value='';$('wPhone').value='';tempWorkerPhoto='';$('workerPhotoPreview').src='';$('cancelWorkerBtn').classList.add('hidden');renderWorkers();toast('Worker saved ✓')};
+$('cancelWorkerBtn').onclick=()=>{$('editWorkerId').value='';tempWorkerPhoto='';$('workerPhotoPreview').src='';$('cancelWorkerBtn').classList.add('hidden')};
+$('addAdvBtn').onclick=()=>{let amt=+$('advAmount').value;if(!amt)return toast('Amount dao');let a={id:'a_'+Date.now(),workerId:$('advWorker').value,type:$('advType').value,amount:amt,date:$('advDate').value||today(),note:$('advNote').value};state.advances.push(a);if(a.type==='home'){let w=state.workers.find(x=>x.id===a.workerId);w.homeAdvance+=amt}save();$('advAmount').value='';$('advNote').value='';renderAdv();toast('Entry added')};
+document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{payrollDays=b.dataset.range==='month'?'month':+b.dataset.range;document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('primary',x===b));updateHeader();renderPay()});
+$('exportJsonBtn').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-'+today()+'.json';a.click()};
+$('resetAllBtn').onclick=()=>{if(confirm('Reset all?')){state=def();save();renderAtt()}};
+showPhoto();updateHeader();renderAtt();loadFromFirebase();
+</script>
+</body>
+</html>
